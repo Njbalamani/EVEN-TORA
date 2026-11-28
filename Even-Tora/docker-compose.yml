@@ -22,7 +22,8 @@ services:
       retries: 10
 
   web:
-    build: .
+    build:
+      context: .
     command: gunicorn eventora.wsgi:application --bind 0.0.0.0:8000 --workers 3 --timeout 120
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-docker-dev-secret-change-me}
@@ -54,7 +55,8 @@ services:
         condition: service_healthy
 
   celery:
-    build: .
+    build:
+      context: .
     command: celery -A eventora worker -l info
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-docker-dev-secret-change-me}
@@ -82,7 +84,8 @@ services:
         condition: service_healthy
 
   beat:
-    build: .
+    build:
+      context: .
     command: celery -A eventora beat -l info
     environment:
       DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-docker-dev-secret-change-me}

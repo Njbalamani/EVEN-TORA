@@ -3,7 +3,7 @@
 ## Local development
 
 ```powershell
-cd Eventora
+cd EVEN-TORA\Even-Tora
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -65,6 +65,8 @@ stripe listen --forward-to http://127.0.0.1:8000/api/payments/webhook/stripe/
 Live keys are rejected. Payment confirmation requires either a verified webhook or an explicit Stripe session retrieval. No client-side success flag can confirm a booking.
 
 ## Docker deployment
+
+From `EVEN-TORA/Even-Tora`:
 
 ```powershell
 copy .env.example .env

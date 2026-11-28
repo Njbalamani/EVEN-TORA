@@ -147,27 +147,35 @@ Integrity is enforced with transactional booking services, row locking, capacity
 ## Project structure
 
 ```text
-Even-Tora/
-├── apps/
-│   ├── accounts/        users, roles, profiles and auth APIs
-│   ├── core/            shared models, helpers, tasks and seed command
-│   ├── events/          categories, venues, events, tickets, seats and reviews
-│   ├── bookings/        booking engine, reservations and cancellation rules
-│   ├── payments/        Stripe sandbox, webhooks, refunds and receipts
-│   ├── tickets/         QR generation, PDF tickets and verification
-│   ├── dashboard/       organizer and attendee analytics APIs
-│   └── recommendations/ personalized scoring service
-├── docs/                architecture and database ER documentation
-├── eventora/            settings, URLs, ASGI, WSGI and Celery app
-├── static/              custom CSS and JavaScript modules
-├── templates/           premium UI templates
-├── .github/workflows/   CI checks
-├── docker-compose.yml   PostgreSQL, Redis, web and Celery services
-├── Dockerfile
-├── requirements.txt
-├── .env.example
-├── LICENSE
-└── manage.py
+EVEN-TORA/
+├── .github/
+│   └── workflows/       CI checks
+└── Even-Tora/
+    ├── apps/
+    │   ├── accounts/        users, roles, profiles and auth APIs
+    │   ├── core/            shared models, helpers, tasks and seed command
+    │   ├── events/          categories, venues, events, tickets, seats and reviews
+    │   ├── bookings/        booking engine, reservations and cancellation rules
+    │   ├── payments/        Stripe sandbox, webhooks, refunds and receipts
+    │   ├── tickets/         QR generation, PDF tickets and verification
+    │   ├── dashboard/       organizer and attendee analytics APIs
+    │   └── recommendations/ personalized scoring service
+    ├── docs/                architecture and database ER documentation
+    ├── eventora/            settings, URLs, ASGI, WSGI and Celery app
+    ├── static/              custom CSS and JavaScript modules
+    ├── templates/           premium UI templates
+    ├── .dockerignore
+    ├── .env.example
+    ├── .gitignore
+    ├── DEPLOYMENT.md
+    ├── Dockerfile
+    ├── LICENSE
+    ├── README.md
+    ├── SAMPLE_EVENTS.md
+    ├── docker-compose.yml   PostgreSQL, Redis, web and Celery services
+    ├── entrypoint.sh
+    ├── manage.py
+    └── requirements.txt
 ```
 
 ## Requirements
@@ -181,11 +189,13 @@ Even-Tora/
 
 ## Installation
 
+All commands below run inside the project folder `EVEN-TORA/Even-Tora` after cloning the repository.
+
 ### Windows PowerShell
 
 ```powershell
-git clone https://github.com/Njbalamani/EVEN-TORA.git Even-Tora
-cd Even-Tora
+git clone https://github.com/Njbalamani/EVEN-TORA.git EVEN-TORA
+cd EVEN-TORA\Even-Tora
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -199,8 +209,8 @@ python manage.py runserver
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/Njbalamani/EVEN-TORA.git Even-Tora
-cd Even-Tora
+git clone https://github.com/Njbalamani/EVEN-TORA.git EVEN-TORA
+cd EVEN-TORA/Even-Tora
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -307,6 +317,8 @@ External Stripe calls are mocked in tests, so no live network access is required
 
 ### Docker
 
+From `EVEN-TORA/Even-Tora`:
+
 ```powershell
 docker compose up --build
 docker compose exec web python manage.py seed_eventora
@@ -333,7 +345,7 @@ Configure HTTPS at the reverse proxy or load balancer, set Stripe webhook secret
 
 Source repository: [Njbalamani/EVEN-TORA](https://github.com/Njbalamani/EVEN-TORA)
 
-GitHub Actions runs Django checks, migration drift checks and the full test suite on every push and pull request.
+The repository root contains `.github/` and the single project folder `Even-Tora/`. GitHub Actions runs Django checks, migration drift checks and the full test suite from `Even-Tora/` on every push and pull request.
 
 ## Documentation
 
