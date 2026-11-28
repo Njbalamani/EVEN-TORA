@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Checkout {{ booking.reference }} - Eventora{% endblock %}
+{% block content %}
+<div class="booking-shell">
+  <div class="checkout-steps reveal">
+    <div class="checkout-step active">1 · Reserve</div>
+    <div class="checkout-step active">2 · Pay securely</div>
+    <div class="checkout-step">3 · QR tickets</div>
+  </div>
+  <div class="panel reveal" data-booking-ref="{{ booking.reference }}" id="checkout-panel">
+    <span class="eyebrow">Secure checkout</span>
+    <h1 style="margin:12px 0">{{ booking.event.title }}</h1>
+    <div class="detail-meta" style="margin-bottom:24px">
+      <span><i aria-hidden="true">◷</i> {{ booking.event.start_datetime|date:"D, d M Y · H:i" }}</span>
+      <span><i aria-hidden="true">⌖</i> {{ booking.event.venue.name }}</span>
+    </div>
+    <div class="summary-row"><span>Booking reference</span><strong>{{ booking.reference }}</strong></div>
+    <div class="summary-row"><span>Subtotal</span><span>{{ booking.subtotal }} {{ booking.currency|upper }}</span></div>
+    <div class="summary-row"><span>Service fee</span><span>{{ booking.service_fee }} {{ booking.currency|upper }}</span></div>
+    <div class="summary-row total"><span>Total due</span><span>{{ booking.total }} {{ booking.currency|upper }}</span></div>
+    <p class="summary-note">Payment is processed in Stripe sandbox mode. Your booking is confirmed only after Stripe verifies the payment webhook.</p>
+    <div id="checkout-status" role="status" aria-live="polite"></div>
+    <button class="btn btn-gold btn-block btn-lg" id="pay-button" type="button" data-checkout-url="{{ booking.payment.checkout_url }}" data-reference="{{ booking.reference }}">Continue to secure payment</button>
+    <p id="checkout-error" class="error-text" role="alert" aria-live="polite"></p>
+    <a href="/booking/{{ booking.reference }}/" class="btn btn-ghost btn-block" style="margin-top:10px">View booking details</a>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/checkout.js' %}"></script>{% endblock %}
