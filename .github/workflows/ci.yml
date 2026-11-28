@@ -14,6 +14,8 @@ jobs:
       ALLOWED_HOSTS: localhost,127.0.0.1,testserver
       SECURE_SSL_REDIRECT: "false"
       SECURE_HSTS_SECONDS: "0"
+      LOG_LEVEL: "ERROR"
+      DJANGO_LOG_LEVEL: "ERROR"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
