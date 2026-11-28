@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Create account - Eventora{% endblock %}
+{% block content %}
+<div class="auth-shell">
+  <div class="panel auth-card reveal">
+    <span class="eyebrow">Join Eventora</span>
+    <h1>Create account</h1>
+    <p>Book unforgettable nights or host your own.</p>
+    <div class="role-switch" role="group" aria-label="Account type">
+      <button class="role-option active" type="button" data-role="attendee" aria-pressed="true">I'm an attendee</button>
+      <button class="role-option" type="button" data-role="organizer" aria-pressed="false">I'm an organizer</button>
+    </div>
+    <form id="register-form">
+      <input type="hidden" name="role" id="role-input" value="attendee">
+      <div class="form-grid">
+        <div class="field"><label for="first_name">First name</label><input id="first_name" name="first_name"></div>
+        <div class="field"><label for="last_name">Last name</label><input id="last_name" name="last_name"></div>
+      </div>
+      <div class="field"><label for="username">Username</label><input id="username" name="username" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
+      <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" minlength="8" required></div>
+      <div class="field"><label for="password2">Confirm password</label><input id="password2" name="password2" type="password" minlength="8" required></div>
+      <div class="field organizer-only" style="display:none"><label for="organization_name">Organization name</label><input id="organization_name" name="organization_name"></div>
+      <div class="field"><label for="preferred_location">Preferred location</label><input id="preferred_location" name="preferred_location" placeholder="City"></div>
+      <fieldset class="field attendee-only">
+        <legend>Interests</legend>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          {% for category in categories %}
+            <label class="category-pill"><input type="checkbox" name="interests" value="{{ category.id }}"> {{ category.name }}</label>
+          {% endfor %}
+        </div>
+      </fieldset>
+      <p class="error-text" id="form-error" role="alert" aria-live="polite"></p>
+      <button class="btn btn-gold btn-block btn-lg" type="submit">Create account</button>
+    </form>
+    <div class="auth-switch">Already registered? <a href="/login/">Sign in</a></div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/auth.js' %}"></script>{% endblock %}
